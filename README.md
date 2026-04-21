@@ -1,270 +1,210 @@
-# 心晴 - 企业级校园心理健康支持平台
+# 心晴同行 - 企业级心理健康支持平台
 
-![心晴 Logo](https://img.shields.io/badge/XinQing-心理健康-238636?style=for-the-badge)
+<div align="center">
 
-> 🟢 守护每一颗需要温暖的心
+![心理健康](https://img.shields.io/badge/%E5%81%A5%E5%BA%B7-%E5%BF%83%E7%90%86%E5%81%A5%E5%BA%B7-4A90D9?style=for-the-badge)
+![React](https://img.shields.io/badge/React-18-61DAFB?style=flat-square&logo=react)
+![Node.js](https://img.shields.io/badge/Node.js-18-339933?style=flat-square&logo=node.js)
+![License](https://img.shields.io/badge/License-MIT-green?style=flat-square)
 
-## 📖 项目简介
+> 一个温暖的企业级心理健康支持平台 🌸
 
-**心晴**是一个企业级校园心理健康支持平台，为在校学生提供专业的心理健康服务。平台融合了GitHub的设计美学与现代心理学的专业理念，打造温馨、专业、可信赖的数字心灵港湾。
+[在线演示](https://yuqingfuyue.dpdns.org) · [部署指南](DEPLOY.md) · [Render部署](RENDER-DEPLOY.md)
 
-## ✨ 核心功能
+</div>
 
-### 十大功能模块
+---
 
-| 模块 | 功能 | 描述 |
-|------|------|------|
-| 🌱 校园树洞 | 匿名倾诉 | 安全匿名的情绪表达空间 |
-| 👥 兴趣论坛 | 话题讨论 | 按分类的兴趣社区交流 |
-| 💬 聊天室 | 实时互动 | 多种主题的实时群聊 |
-| 👩‍⚕️ 咨询预约 | 专业咨询 | 预约专业心理咨询师 |
-| 📋 心理测评 | 专业量表 | SDS/SAS/PHQ-9/GAD-7等 |
-| 🧘 冥想引导 | 放松训练 | 呼吸、身体扫描、正念冥想 |
-| 🎵 音乐疗愈 | 情绪舒缓 | 分类音乐播放 |
-| 😴 睡眠追踪 | 健康监测 | 睡眠记录与分析 |
-| 📚 学习管理 | 效率提升 | 番茄钟+任务管理 |
-| 💡 知识库 | 心理科普 | 专业的心理健康文章 |
+## ✨ 功能特性
+
+### 核心模块
+| 模块 | 描述 |
+|------|------|
+| 🌳 **心灵树洞** | 匿名倾诉、情感释放 |
+| 💬 **兴趣论坛** | 话题讨论、经验分享 |
+| 💭 **心情打卡** | 每日心情记录、趋势分析 |
+| 🧘 **冥想放松** | 正念冥想、呼吸练习 |
+| 📊 **心理测评** | 专业心理测评量表 |
+| 📅 **咨询预约** | 预约心理咨询师 |
+| 🤖 **AI 助手** | 24小时智能陪伴 |
+| 🎵 **助眠音乐** | 白噪音、放松音乐 |
+| 🆘 **紧急帮助** | 危机干预热线 |
+
+### 技术特点
+- ✅ JWT 身份认证 + RBAC 权限控制
+- ✅ 敏感词过滤 + 内容安全审核
+- ✅ WebSocket 实时聊天
+- ✅ Redis 会话缓存
+- ✅ 响应式设计，移动端适配
+- ✅ RESTful API 设计
+
+---
 
 ## 🛠️ 技术栈
 
-### 前端
-- React 18 + JavaScript
-- React Router (路由管理)
-- Zustand (状态管理)
-- Socket.IO Client (实时通信)
-- Lucide React (图标)
+| 层级 | 技术 |
+|------|------|
+| 前端 | React 18, Vite, TailwindCSS, Zustand |
+| 后端 | Node.js, Express, Socket.IO |
+| 数据库 | MySQL 8.0, Redis 7 |
+| 部署 | Docker, Docker Compose |
 
-### 后端
-- Node.js + Express
-- MySQL 8.0 (数据库)
-- Redis (缓存)
-- Socket.IO (实时通信)
-- JWT (认证)
-- bcrypt (密码加密)
-
-### 部署
-- Docker + Docker Compose
-- Nginx (反向代理)
+---
 
 ## 🚀 快速开始
 
-### 方式一：Docker部署（推荐）
+### 本地开发
 
 ```bash
-# 1. 克隆项目
-git clone <repo-url>
+# 克隆项目
+git clone https://github.com/你的用户名/xinqing-enterprise.git
 cd xinqing-enterprise
 
-# 2. 启动所有服务
-docker-compose -f infrastructure/docker/docker-compose.yml up -d
+# 安装依赖
+cd frontend && npm install
+cd ../backend && npm install
 
-# 3. 访问应用
-open http://localhost
-```
-
-### 方式二：本地开发
-
-```bash
-# 1. 克隆项目
-git clone <repo-url>
-cd xinqing-enterprise
-
-# 2. 安装后端依赖
+# 启动后端 (需要 MySQL 和 Redis)
 cd backend
-npm install
-
-# 3. 配置环境变量
 cp .env.example .env
-# 编辑 .env 配置数据库连接
+# 编辑 .env 配置数据库
+npm run dev
 
-# 4. 安装前端依赖
-cd ../frontend
-npm install
-
-# 5. 启动开发服务器
+# 新开终端启动前端
+cd frontend
 npm run dev
 ```
 
-### 方式三：使用启动脚本
+访问 http://localhost:5173
+
+### Docker 部署
 
 ```bash
-# Windows
-start.bat
+# 构建并启动所有服务
+docker-compose -f infrastructure/docker/docker-compose.yml up -d
 
-# Linux/Mac
-chmod +x start.sh
-./start.sh
+# 查看状态
+docker-compose ps
 ```
+
+---
+
+## 🌐 部署方案
+
+### 方案一：Render 部署（免费）
+
+详细指南：[RENDER-DEPLOY.md](RENDER-DEPLOY.md)
+
+```
+GitHub → Render (自动构建) → yuqingfuyue.dpdns.org
+```
+
+### 方案二：Cloudflare Tunnel（本地运行）
+
+详细指南：[CLOUDFLARE-DEPLOY.md](CLOUDFLARE-DEPLOY.md)
+
+```
+本地服务 → Cloudflare Tunnel → yuqingfuyue.dpdns.org
+```
+
+---
 
 ## 📁 项目结构
 
 ```
 xinqing-enterprise/
-├── frontend/                    # 前端应用
+├── frontend/              # 前端源码
 │   ├── src/
-│   │   ├── App.jsx             # 主应用组件
-│   │   ├── main.jsx           # 入口文件
-│   │   ├── components/        # 组件
-│   │   ├── pages/            # 页面
-│   │   ├── hooks/            # 自定义Hooks
-│   │   ├── services/        # API服务
-│   │   ├── store/           # 状态管理
-│   │   ├── styles/          # 样式文件
-│   │   └── utils/           # 工具函数
-│   ├── public/              # 静态资源
-│   ├── package.json
-│   └── vite.config.js
+│   │   ├── App.jsx       # 主应用组件
+│   │   ├── context/      # React Context
+│   │   ├── services/     # API 服务
+│   │   └── styles/       # 样式文件
+│   └── package.json
 │
-├── backend/                    # 后端API
+├── backend/              # 后端源码
 │   ├── src/
-│   │   ├── config/           # 配置文件
-│   │   │   ├── index.js      # 主配置
-│   │   │   ├── database.js   # 数据库配置
-│   │   │   └── socketio.js   # Socket.IO配置
-│   │   ├── controllers/      # 控制器
-│   │   ├── middleware/       # 中间件
-│   │   │   ├── auth.middleware.js  # 认证中间件
-│   │   │   └── error.middleware.js # 错误处理
-│   │   ├── models/          # 数据模型
-│   │   ├── routes/          # 路由
-│   │   │   ├── auth.routes.js     # 认证路由
-│   │   │   ├── user.routes.js     # 用户路由
-│   │   │   ├── treehole.routes.js # 树洞路由
-│   │   │   ├── forum.routes.js    # 论坛路由
-│   │   │   ├── chat.routes.js     # 聊天室路由
-│   │   │   ├── mood.routes.js     # 心情路由
-│   │   │   ├── diary.routes.js    # 日记路由
-│   │   │   ├── assessment.routes.js # 测评路由
-│   │   │   └── features.routes.js  # 功能路由
-│   │   ├── services/         # 业务服务
-│   │   ├── utils/           # 工具函数
-│   │   │   ├── logger.js          # 日志
-│   │   │   ├── response.js        # 响应格式
-│   │   │   └── sensitiveFilter.js # 敏感词过滤
-│   │   └── index.js         # 入口文件
-│   ├── package.json
-│   └── .env.example
+│   │   ├── config/       # 配置文件
+│   │   ├── controllers/  # 控制器
+│   │   ├── middleware/    # 中间件
+│   │   ├── routes/       # 路由
+│   │   ├── schemas/      # 数据验证
+│   │   ├── utils/        # 工具函数
+│   │   └── index.js      # 入口文件
+│   └── package.json
 │
-├── infrastructure/              # 基础设施
-│   ├── docker/
-│   │   ├── docker-compose.yml   # Docker编排
-│   │   ├── nginx.conf          # Nginx配置
-│   │   └── ssl/                # SSL证书
-│   ├── k8s/                    # Kubernetes配置
-│   │   ├── deployment.yaml
-│   │   ├── service.yaml
-│   │   ├── ingress.yaml
-│   │   └── configmap.yaml
-│   └── scripts/
-│       ├── init.sql            # 数据库初始化
-│       └── backup.sh           # 备份脚本
+├── infrastructure/       # 基础设施配置
+│   ├── docker/           # Docker 配置
+│   ├── scripts/          # 数据库脚本
+│   └── cloudflare/       # Cloudflare 配置
 │
-├── docs/                        # 文档
-│   ├── API.md                  # API文档
-│   ├── DEPLOY.md               # 部署文档
-│   └── SECURITY.md             # 安全文档
-│
-├── package.json                 # Workspace配置
-├── .env.example                # 环境变量示例
-├── README.md                   # 项目说明
-└── LICENSE                     # MIT许可证
+├── docs/                 # 文档
+├── .env.example          # 环境变量示例
+├── .gitignore            # Git 忽略配置
+├── docker-compose.yml     # Docker Compose 配置
+├── DEPLOY.md             # 部署指南
+└── README.md
 ```
-
-## 🔐 安全特性
-
-- ✅ JWT Token认证
-- ✅ RBAC权限控制
-- ✅ XSS防护
-- ✅ SQL注入防护
-- ✅ CSRF保护
-- ✅ 敏感词过滤
-- ✅ 请求限流
-- ✅ 密码加密(bcrypt)
-
-## 📊 API文档
-
-### 认证接口
-
-| 方法 | 路径 | 描述 |
-|------|------|------|
-| POST | /api/v1/auth/register | 用户注册 |
-| POST | /api/v1/auth/login | 用户登录 |
-| POST | /api/v1/auth/refresh | 刷新Token |
-| GET | /api/v1/auth/me | 获取当前用户 |
-
-### 功能接口
-
-| 方法 | 路径 | 描述 |
-|------|------|------|
-| GET | /api/v1/treehole | 获取树洞列表 |
-| POST | /api/v1/treehole | 发布树洞 |
-| GET | /api/v1/forums/posts | 获取帖子列表 |
-| POST | /api/v1/forums/posts | 创建帖子 |
-| GET | /api/v1/chats/rooms | 获取聊天室 |
-| GET | /api/v1/assessments/scales | 获取测评量表 |
-| POST | /api/v1/assessments/submit | 提交测评 |
-
-完整API文档请查看 [docs/API.md](docs/API.md)
-
-## 🎨 设计规范
-
-### 色彩系统
-
-| 颜色 | 用途 |
-|------|------|
-| `#238636` | 主色调(绿色) |
-| `#58a6ff` | 强调色(蓝色) |
-| `#f85149` | 危险/紧急 |
-| `#d29922` | 警告 |
-| `#a371f7` | 紫色辅助 |
-
-### 字体
-
-- 主字体: Inter, Noto Sans SC
-- 代码字体: SF Mono, Fira Code
-
-## 📈 监控与日志
-
-- 结构化日志(JSON格式)
-- Prometheus指标
-- 错误追踪
-- 性能监控
-
-## 🔧 开发指南
-
-### 代码规范
-
-```bash
-# 运行lint
-npm run lint
-
-# 格式化代码
-npm run format
-```
-
-### 测试
-
-```bash
-# 运行所有测试
-npm test
-
-# 运行单元测试
-npm run test:unit
-```
-
-## 📄 许可证
-
-本项目采用 [MIT License](LICENSE)
-
-## 🤝 贡献指南
-
-欢迎提交Issue和Pull Request！
-
-## 📞 联系方式
-
-- 邮箱: support@xinqing.com
-- 网站: https://xinqing.com
 
 ---
 
-Made with 💚 by 心晴团队
+## 🔐 环境变量
+
+| 变量 | 说明 | 必填 |
+|------|------|------|
+| `JWT_SECRET` | JWT 签名密钥 | ✅ |
+| `DB_HOST` | MySQL 主机 | ✅ |
+| `DB_PORT` | MySQL 端口 | ✅ |
+| `DB_NAME` | 数据库名 | ✅ |
+| `DB_USER` | 数据库用户 | ✅ |
+| `DB_PASSWORD` | 数据库密码 | ✅ |
+| `REDIS_HOST` | Redis 主机 | ❌ |
+| `S3_*` | 对象存储配置 | ❌ |
+
+---
+
+## 📝 API 文档
+
+基础路径：`/api/v1`
+
+| 端点 | 描述 |
+|------|------|
+| `GET /health` | 健康检查 |
+| `POST /auth/register` | 用户注册 |
+| `POST /auth/login` | 用户登录 |
+| `GET /treehole` | 获取树洞列表 |
+| `POST /treehole` | 发布树洞 |
+| `GET /moods` | 获取心情记录 |
+| `POST /moods` | 记录心情 |
+| `GET /forum/*` | 论坛功能 |
+| `POST /ai/chat` | AI 对话 |
+
+---
+
+## 🧪 测试
+
+```bash
+cd backend
+npm test
+```
+
+---
+
+## 📄 许可证
+
+MIT License - 详见 [LICENSE](LICENSE) 文件
+
+---
+
+## 🙏 致谢
+
+- [DigitalPlat](https://digitalplat.org/) - 免费域名服务
+- [Cloudflare](https://cloudflare.com/) - CDN 和安全服务
+- [Render](https://render.com/) - 免费云托管
+
+---
+
+<div align="center">
+
+**保持心理健康，从心晴开始** 💚
+
+</div>
