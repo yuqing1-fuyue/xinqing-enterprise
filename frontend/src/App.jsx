@@ -1156,7 +1156,6 @@ const AdminPage = () => {
       if (data.success) {
         localStorage.setItem('adminToken', data.data.accessToken);
         setIsLoggedIn(true);
-        setAdminStats({...});
       } else {
         alert(data.message || '用户名或密码错误');
       }
