@@ -1,0 +1,25 @@
+# Cloudflare Tunnel 配置文件模板
+# ============================================
+# 此文件用于 Cloudflare Zero Trust Tunnel 配置
+# 在 Cloudflare Dashboard 中使用 YAML 模式配置路由
+# ============================================
+
+tunnel: <your-tunnel-id>
+credentials-file: /root/.cloudflared/<tunnel-id>.json
+
+# ingress 规则：定义流量如何路由到本地服务
+ingress:
+  # 根域名 -> 前端
+  - hostname: yuqingfuyue.dpdns.org
+    service: http://localhost:5173
+    originRequest:
+      noTLSVerify: true
+
+  # API 子域名 -> 后端
+  - hostname: api.yuqingfuyue.dpdns.org
+    service: http://localhost:3000
+    originRequest:
+      noTLSVerify: true
+
+  # 捕获所有其他流量 -> 前端
+  - service: http://localhost:5173

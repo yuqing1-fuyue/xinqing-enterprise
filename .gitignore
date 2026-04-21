@@ -1,0 +1,41 @@
+# 依赖
+node_modules/
+.pnp
+.pnp.js
+
+# 构建
+dist/
+build/
+
+# 日志
+logs/
+*.log
+npm-debug.log*
+
+# 环境变量
+.env
+.env.local
+.env.*.local
+.env.production
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# OS
+.DS_Store
+Thumbs.db
+
+# 测试
+coverage/
+
+# 临时文件
+tmp/
+temp/
+*.tmp
+
+# Uploads
+uploads/
